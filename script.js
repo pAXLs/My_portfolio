@@ -23,34 +23,6 @@ document.addEventListener("keydown", (event) => {
 
 document.documentElement.classList.add("has-js");
 
-const projectDetails = {
-  portfolio: {
-    title: "AXL.DEV",
-    copy: "Структуру взял из шаблона Freelancer. Переверстал первый экран, навигацию, галерею и контакты. Визуальный стиль построен на тёмных фиолетовых оттенках и бликах фуксии.",
-  },
-  responsive: {
-    title: "AXL.DEV на телефоне",
-    copy: "На узком экране меню сворачивается, а элементы первого экрана и формы выстраиваются в одну колонку. В галерее остаются две колонки. Для навигации можно использовать клавиатуру, а диалоги закрываются по Escape.",
-  },
-};
-
-const detailDialog = document.querySelector("#project-detail");
-const detailImage = document.querySelector("#project-detail-image");
-const detailTitle = document.querySelector("#project-detail-title");
-const detailCopy = document.querySelector("#project-detail-copy");
-
-for (const trigger of document.querySelectorAll(".detail-trigger")) {
-  trigger.addEventListener("click", () => {
-    const preview = trigger.closest(".portfolio-item").querySelector("img");
-    const details = projectDetails[trigger.dataset.project];
-    detailImage.src = preview.src;
-    detailImage.alt = preview.alt;
-    detailTitle.textContent = details.title;
-    detailCopy.textContent = details.copy;
-    detailDialog.showModal();
-  });
-}
-
 const contactForm = document.querySelector("#contact-form");
 const emailField = contactForm.elements.email;
 const emailError = document.querySelector("#email-error");
